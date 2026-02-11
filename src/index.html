@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine's Invitation</title>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Pacifico', cursive;
+    background: linear-gradient(135deg, #ffe6e6, #fff0f5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #d6336c;
+  }
+
+  /* Floating hearts animation */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: pink;
+    animation: floatUp 10s linear forwards;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% {
+      bottom: -50px;
+      opacity: 0.5;
+    }
+    100% {
+      bottom: 110%;
+      opacity: 0;
+    }
+  }
+
+  /* Main message styles */
+  .message {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    max-width: 400px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .message:hover {
+    transform: scale(1.05);
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2em;
+    margin: 0;
+  }
+
+  #surprise {
+    margin-top: 20px;
+    font-size: 1.2em;
+    display: none;
+    text-align: center;
+  }
+
+  /* Photo carousel styles */
+  #photoCarousel {
+    margin-top: 20px;
+    width: 80%;
+    max-width: 300px;
+    display: none;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  #photoCarousel img {
+    width: 100%;
+    display: none;
+    border-radius: 10px;
+  }
+  #photoCarousel img.active {
+    display: block;
+  }
+
+  /* Confetti hearts for celebration */
+  .confetti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Love quote display */
+  #loveQuote {
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 1.2em;
+    max-width: 400px;
+    text-align: center;
+    display: none;
+  }
+
+  /* Button styles */
+  button {
+    background-color: #d6336c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+  }
+  button:hover {
+    background-color: #b22a58;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div id="hearts-container"></div>
+
+<!-- Confetti hearts container for celebration -->
+<div class="confetti" id="confettiContainer"></div>
+
+<!-- Sparkles overlay -->
+<div class="sparkles"></div>
+
+<!-- Main message card -->
+<div class="message" id="invitationCard" onclick="revealFeatures()">
+  <h1 id="greeting">To the Love of My Life</h1>
+  <p> Open Sesame</p>
+</div>
+
+<!-- Personalized love message -->
+<div id="loveMessage" style="display:none; text-align:center; max-width:400px; padding:20px; background: rgba(255,255,255,0.8); border-radius:15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-top:20px;">
+  <h2>My dearest <span id="namePlaceholder">[Her Name]</span></h2>
+  <p>You make my heart beat faster every day. I can't wait to spend more beautiful moments with you. Get old with you and conquer all challenges and problems that comes </p>
+  <button onclick="showLoveQuote()">Open mo po 🤭</button>
+</div>
+
+<!-- Photo carousel -->
+<div id="photoCarousel">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" class="active"/>
+  <img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c"/>
+  <img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6"/>
+  <button style="margin-top:10px; background-color:#d6336c; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer;" onclick="nextPhoto()">Next Photo</button>
+</div>
+
+<!-- Love quote display -->
+<div id="loveQuote"></div>
+
+<!-- Surprise message -->
+<div id="surprise">
+  <p>My heart beats for you! ❤️ Will you be my Valentine?</p>
+  <button onclick="location.href='mailto:youremail@example.com'">Let's Celebrate Love</button>
+</div>
+
+<!-- Secret love note -->
+<div id="secretNote" style="display:none; margin-top:20px; padding:15px; background:#ffe6e6; border-radius:10px;">
+  <h3>Secret Love Note</h3>
+  <p>I've loved you from the moment we met, and my love grows stronger each day. You're my everything.</p>
+</div>
+
+<!-- Trigger for confetti hearts -->
+<button id="confettiBtn" style="display:none; margin-top:20px; background-color:#d6336c; color:#fff; border:none; padding:10px 15px; border-radius:8px; cursor:pointer;">Celebrate with Confetti!</button>
+
+<script>
+// Generate floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '💖';
+  heart.style.left = Math.random() * 90 + 'vw';
+  document.getElementById('hearts-container').appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 10000);
+}
+setInterval(createHeart, 300);
+
+// Reveal features on click
+function revealFeatures() {
+  document.getElementById('loveMessage').style.display = 'block';
+  document.getElementById('invitationCard').style.display = 'none';
+
+  // Show photo carousel
+  document.getElementById('photoCarousel').style.display = 'block';
+
+  // Show love quote button
+  document.getElementById('loveQuote').style.display = 'block';
+
+  // Show confetti button for celebration
+  document.getElementById('confettiBtn').style.display = 'block';
+
+  // Set her name dynamically (can be customized)
+  document.getElementById('namePlaceholder').innerText = 'Sweetheart'; // or fetch from user
+}
+
+// Photo carousel logic
+let currentPhotoIndex = 0;
+const photos = document.querySelectorAll('#photoCarousel img');
+function nextPhoto() {
+  photos[currentPhotoIndex].classList.remove('active');
+  currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+  photos[currentPhotoIndex].classList.add('active');
+}
+
+// Show love quote
+const quotes = [
+  "You are my sunshine on a cloudy day.",
+  "Forever and always, my love.",
+  "You complete me.",
+  "Every moment with you is a treasure.",
+  "My heart beats for you."
+];
+
+function showLoveQuote() {
+  const quote = quotes[Math.floor(Math.random() * quotes.length)];
+  const quoteDiv = document.getElementById('loveQuote');
+  quoteDiv.innerHTML = `"${quote}"`;
+  quoteDiv.style.display = 'block';
+}
+
+// Confetti hearts animation
+document.getElementById('confettiBtn').addEventListener('click', () => {
+  const container = document.getElementById('confettiContainer');
+  for (let i = 0; i < 50; i++) {
+    const confetti = document.createElement('div');
+    confetti.innerHTML = '💖';
+    confetti.style.position = 'absolute';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.top = '0';
+    confetti.style.fontSize = Math.random() * 20 + 20 + 'px';
+    confetti.style.opacity = Math.random();
+    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+    confetti.style.transition = `all ${2 + Math.random() * 3}s ease-out`;
+    container.appendChild(confetti);
+    setTimeout(() => {
+      confetti.style.top = '100%';
+      confetti.style.opacity = 0;
+    }, 100);
+  }
+});
+
+// Optional: add background music
+const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+audio.loop = true;
+audio.volume = 0.2;
+window.onload = () => {
+  audio.play();
+};
+</script>
+
+</body>
+</html>
